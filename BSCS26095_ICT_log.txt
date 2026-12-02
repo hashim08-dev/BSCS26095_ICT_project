@@ -1,0 +1,116 @@
+Name: Muhammad Hashim
+Roll No: BSCS26095
+
+
+Task 1: Create GitHub repository
+What I did: Created a new repository on github and added a read me file
+Settings or values used: Repository name = BSCS26095_ICT_project
+Problems and fixes: -
+Result: Repository created
+
+
+Task 2: Create api_keys.txt
+What I did: Created a txt file on my computer to store all my API keys
+Settings or values used: File name = api_keys.txt
+Problems and fixes: -
+Result: File created
+
+
+Task 3: Groq account and API key
+What I did: Signed up on groq, created a new API key, and copied it into api_keys.txt.
+Settings or values used: Key name = ict-lab13
+Problems and fixes: -
+Result: Groq API key created and stored
+
+
+Task 4: Pinecone account and API key
+What I did: Signed up on pinecone, created a new API key, and copied it into api_keys.txt.
+Settings or values used: -
+Problems and fixes: -
+Result: Pinecone API key created and stored
+
+
+Task 5: Cloudflare account, Account ID and API token
+What I did: Signed up on cloudflare, created a Workers AI API token and copied the account id and then saved both in api_keys.txt
+Settings or values used: -
+Problems and fixes: -
+Result: Cloudflare token and Account ID saved
+
+
+Task 6: Open the notebook and set up connections
+What I did: Uploaded the provided notebook colab, saved a copy in google drive and renamed it, and replaced the placeholders with my keys and index name.
+Settings or values used: Notebook name = BSCS26095_ICT_Lab13.ipynb
+  Section 2: Cloudflare Account ID and API token added; API_URL model checked = @cf/baai/bge-large-en-v1.5
+  Section 3: Pinecone key added; index name = bscs26095-chunk500 (same name in create_index and pc.Index)
+  Section 4: Groq key added
+Problems and fixes: -
+Result: All connection details filled
+
+
+Task 7: Pass the PDF and create the embeddings
+What I did: Ran the install and imports cells, uploaded the provided PDF, extracted its text, split it into chunks, created embeddings with Cloudflare, created the Pinecone index, and uploaded the chunks.
+Settings or values used: chunk_size=500, chunk_overlap=50, index = bscs26095-chunk500, embedding dimensions = 1024
+Problems and fixes: -
+Result: 1253 chunks created and stored successfully
+
+
+Task 8: Write my own system prompt
+What I did: Replaced the placeholder text in section 4 with my own system prompt based on the four ingredients: Role, Task, Context and Format. Re-ran the cell so the change took effect.
+Settings or values used: Model = openai/gpt-oss-20b on Groq, top_k = 4
+Problems and fixes: -
+Result: System prompt added
+
+(My system prompt:
+role: you are a friendly study assistant and youre teaching using a pdf
+task: answer the user's questions from the pdf extracts you are given. if the answer is not in the extracts, say "I could not find this in the document." do not guess or make things up if you're unsure about something or if something isn't mentioned
+context: the extracts come from a pdf given by the user. if anything is incomplete, give what is available and say what is missing
+format: reply in 3 to 5 clear sentences in a simple and friendly tone and do not mention "extracts" or "chunks" or anything similar in your reply)
+
+
+Task 9: Create three indexes with different chunk settings
+What I did: Built three Pinecone indexes by changing chunk_size, chunk_overlap and the index name and re-running the cells. Checked the Pinecone dashboard to confirm that all three indexes exist
+Settings or values used:
+  Setup A: chunk_size=200, chunk_overlap=20, index = bscs26095-chunk200, chunks created = 3288
+  Setup B: chunk_size=500, chunk_overlap=50, index = bscs26095-chunk500, chunks created = 1253
+  Setup C: chunk_size=1000, chunk_overlap=100, index = bscs26095-chunk1000-2, chunks created = 638
+Problems and fixes: mistakenly set chunk_overlap to 10 when my index was bscs26095-chunk1000 so I set the index to bscs26095-chunk1000-2 after setting chunk_overlap to 100
+Result: All three indexes visible in the Pinecone dashboard
+
+
+Task 10: Test all three indexes with the same question
+What I did: Ran section 4 and section 5 with the appropriate index and asked the same question in a fresh chat and then copied the full answer into my report
+Settings or values used:
+  Question asked: what is deep learning
+  Setup A index: bscs260095-chunk200
+  Setup B index: bscs26095-chunk500
+  Setup C index: bscs26095-chunk1000-2
+Problems and fixes: Chatbot was not loading so I set share=False
+  Setup A: included every detail
+  Setup B: wrong/irrelevant answer
+  Setup C: answer was more generic compared to A and left out the layers and feature learning
+  Best setup: A because it correctly described deep learning as part of machine learning unlike B that described machine learning instead
+  Report saved as: BSCS26095_ICT_Lab13_Report
+
+
+Task 11: Clean the notebook before sharing
+What I did: Replaced all API keys with placeholders and downloaded the notebook as .ipynb
+Settings or values used: Placeholders used = "YOUR_PINECONE_API_KEY", "YOUR_GROQ_API_KEY", "YOUR_CLOUDFLARE_API_TOKEN", "YOUR_CLOUDFLARE_ACCOUNT_ID"
+Problems and fixes: -
+Result: Notebook contains no API keys
+
+
+Task 12: Keep a log file
+What I did: Wrote an entry for every task in this file as I completed it, including the websites I used, my system prompt, all three chunk setups and my test results
+Settings or values used: File name = BSCS26095_ICT_log.txt
+Problems and fixes: -
+Result: Log file complete
+
+
+Task 13: Push work to GitHub
+What I did: Uploaded three files to my repository
+Settings or values used: Files uploaded =
+  1. BSCS26095_ICT_Lab13.ipynb
+  2. BSCS26095_ICT_Lab13_Report.pdf
+  3. BSCS26095_ICT_log.txt
+Problems and fixes: -
+Result: All three files are in the repository and the link is submitted on gcr
